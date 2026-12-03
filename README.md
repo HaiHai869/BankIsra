@@ -6,6 +6,11 @@ The system provides an end-to-end banking experience with role-based access cont
 
 ---
 
+### 🔐 Security & Advanced WPF Mechanisms
+* **Password Hashing (`HashUtil.cs`):** Implemented cryptographic password hashing before storing or verifying credentials in the database, ensuring sensitive user data is never saved in plain text.
+* **Custom Value Converters (`IValueConverter`):** Utilized XAML Value Converters (`Converters.cs`) to dynamically transform data models into visual UI states (such as formatting balances, statuses, and conditional visibility) directly through WPF Data Binding.
+* **Input Validation (`ValidationRules.cs`):** Built custom WPF validation rules to enforce data integrity and prevent invalid transactions at the UI level.
+
 ## ✨ Key Features
 
 ### 👤 Customer Portal
