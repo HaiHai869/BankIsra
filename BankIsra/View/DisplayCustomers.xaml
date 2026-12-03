@@ -1,0 +1,328 @@
+﻿<Page x:Class="BankIsra.View.DisplayCustomers"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BankIsra.View"
+      xmlns:Validation="clr-namespace:WpfValidation"
+      mc:Ignorable="d" 
+      d:DesignWidth="900"
+      d:DesignHeight="600"
+      Title="DisplayCustomers"
+      FontFamily="Segoe UI">
+
+    <Page.Resources>
+        <Validation:GenderConverter x:Key="GenderConverter"/>
+
+        <!-- סגנון מודרני לתיבות טקסט -->
+        <Style x:Key="ModernTextBox" TargetType="Control">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="5,0,0,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Control}">
+                        <Border x:Name="border" CornerRadius="6" BorderBrush="#DDE1E6" BorderThickness="1" Background="White">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#3498DB"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="true">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#2980B9"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect ShadowDepth="0" Color="#3498DB" Opacity="0.4" BlurRadius="4"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <!-- תמיכה בשגיאות ולידציה -->
+                            <Trigger Property="Validation.HasError" Value="true">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#E74C3C"/>
+                                <Setter TargetName="border" Property="BorderThickness" Value="1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox" BasedOn="{StaticResource ModernTextBox}"/>
+
+        <!-- סגנון ל-ComboBox -->
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10,0,0,0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#DDE1E6"/>
+        </Style>
+
+        <!-- סגנון מודרני ל-DataGrid -->
+        <Style x:Key="ModernDataGrid" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DDE1E6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F9FAFB"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#EEEEEE"/>
+            <Setter Property="VerticalGridLinesBrush" Value="Transparent"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="AutoGenerateColumns" Value="True"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+
+            <Setter Property="ColumnHeaderStyle">
+                <Setter.Value>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#F4F6F8"/>
+                        <Setter Property="Foreground" Value="#34495E"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="Height" Value="40"/>
+                        <Setter Property="Padding" Value="10,0"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="BorderBrush" Value="#DDE1E6"/>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="CellStyle">
+                <Setter.Value>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Padding" Value="10,0"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                        <Setter Property="Height" Value="35"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="DataGridCell">
+                                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                        <ContentPresenter VerticalAlignment="Center" />
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- כפתור כחול -->
+        <Style x:Key="BlueBtn" TargetType="Button">
+            <Setter Property="Background" Value="#3498DB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" CornerRadius="6" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#2980B9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- כפתור אדום -->
+        <Style x:Key="RedBtn" TargetType="Button">
+            <Setter Property="Background" Value="#E74C3C"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" CornerRadius="6" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#C0392B"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#2C3E50"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+    </Page.Resources>
+
+    <!-- רקע כללי -->
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#F4F7F6" Offset="0"/>
+                <GradientStop Color="#FFFFFF" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <!-- שורה עליונה: טבלה (גמיש) -->
+            <RowDefinition Height="Auto"/>
+            <!-- שורה תחתונה: טפסים -->
+        </Grid.RowDefinitions>
+
+        <!-- כרטיס טבלה (שורה 0) -->
+        <Border Grid.Row="0" Margin="15" Background="White" CornerRadius="10">
+            <Border.Effect>
+                <DropShadowEffect ShadowDepth="1" BlurRadius="10" Opacity="0.1" Color="#000"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Customers List" 
+                           FontSize="18" 
+                           FontWeight="Bold" 
+                           Margin="20,0"/>
+
+                <!-- הטבלה המקורית -->
+                <DataGrid Name="DisplayCustomers1"
+                          Grid.Row="1"
+                          Style="{StaticResource ModernDataGrid}"
+                          BorderThickness="0,1,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- כרטיסי פעולות (שורה 1) -->
+        <Grid Grid.Row="1" Margin="15,0,15,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <!-- הוספה -->
+                <ColumnDefinition Width="1*"/>
+                <!-- מחיקה -->
+            </Grid.ColumnDefinitions>
+
+            <!-- כרטיס הוספת לקוח -->
+            <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="20" Margin="0,0,10,0">
+                <Border.Effect>
+                    <DropShadowEffect ShadowDepth="1" BlurRadius="10" Opacity="0.1" Color="#000"/>
+                </Border.Effect>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Add New Customer" FontSize="16" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                    <!-- שדות קלט מסודרים -->
+                    <WrapPanel Grid.Row="1" Orientation="Horizontal">
+                        <!-- ID -->
+                        <StackPanel Margin="0,0,15,15" Width="130">
+                            <TextBlock Text="ID Number" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox x:Name="UserID">
+                                <TextBox.Text>
+                                    <Binding Path="CustomerID" ValidatesOnDataErrors="True" UpdateSourceTrigger="PropertyChanged">
+                                        <Binding.ValidationRules>
+                                            <Validation:IDNumberRule/>
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+                        </StackPanel>
+
+                        <!-- Full Name -->
+                        <StackPanel Margin="0,0,15,15" Width="150">
+                            <TextBlock Text="Full Name" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox x:Name="FullName">
+                                <TextBox.Text>
+                                    <Binding Path="FullName" ValidatesOnDataErrors="True" UpdateSourceTrigger="PropertyChanged">
+                                        <Binding.ValidationRules>
+                                            <Validation:NameRule/>
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+                        </StackPanel>
+
+                        <!-- Password -->
+                        <StackPanel Margin="0,0,15,15" Width="130">
+                            <TextBlock Text="Password" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox x:Name="Pass">
+                                <TextBox.Text>
+                                    <Binding Path="Pass" UpdateSourceTrigger="PropertyChanged">
+                                        <Binding.ValidationRules>
+                                            <Validation:PasswordValidationRule/>
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+                        </StackPanel>
+
+                        <!-- Email -->
+                        <StackPanel Margin="0,0,15,15" Width="180">
+                            <TextBlock Text="Email Address" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox x:Name="Email">
+                                <TextBox.Text>
+                                    <Binding Path="Email" ValidatesOnDataErrors="True" UpdateSourceTrigger="PropertyChanged">
+                                        <Binding.ValidationRules>
+                                            <Validation:EmailRule/>
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+                        </StackPanel>
+
+                        <!-- Gender -->
+                        <StackPanel Margin="0,0,15,15" Width="120">
+                            <TextBlock Text="Gender" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="genderComboBox"
+                                      SelectedValue="{Binding Gender, Converter={StaticResource GenderConverter}}"
+                                      SelectedValuePath="Content">
+                                <ComboBoxItem Content="Male"/>
+                                <ComboBoxItem Content="Female"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </WrapPanel>
+
+                    <!-- כפתור הוספה -->
+                    <Button Grid.Row="2" 
+                            Content="Add Customer" 
+                            Click="AddCustomer" 
+                            Style="{StaticResource BlueBtn}"
+                            Width="150" HorizontalAlignment="Left" Margin="0,5,0,0"/>
+                </Grid>
+            </Border>
+
+            <!-- כרטיס מחיקת לקוח -->
+            <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="20" Margin="10,0,0,0">
+                <Border.Effect>
+                    <DropShadowEffect ShadowDepth="1" BlurRadius="10" Opacity="0.1" Color="#000"/>
+                </Border.Effect>
+
+                <StackPanel>
+                    <TextBlock Text="Delete Customer" FontSize="16" FontWeight="Bold" Margin="0,0,0,15" Foreground="#C0392B"/>
+
+                    <TextBlock Text="Customer ID" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox x:Name="CIDRemove" Margin="0,0,0,15"/>
+
+                    <Button Content="Delete" 
+                            Click="DeleteID" 
+                            Style="{StaticResource RedBtn}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
